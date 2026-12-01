@@ -20,7 +20,7 @@ en opiniones. Este fichero es corto a propósito; el detalle está en `referenci
 |---|---|
 | escribir o cerrar código (cada ciclo) | §1 y `puertas-swift/README.md` |
 | arreglar un fallo | `referencias/depurar.md` |
-| decidir algo (framework, modelo, umbral, receta) | §2, §3 y `referencias/medir.md` |
+| decidir algo (framework, modelo, umbral, receta) o valorar si vamos bien | §2, §3 y `referencias/medir.md` |
 | montar una cola, un entrenamiento o un experimento; adoptar un método publicado | §3 y `referencias/ambicion.md` |
 | tocar SwiftData, CloudKit o el esquema | `referencias/swiftdata.md` |
 | tocar concurrencia, actores, `Sendable` | `referencias/concurrencia.md` |
@@ -126,6 +126,10 @@ modelo, un formato o una receta:
 - **Delegado no es silencioso:** decide piezas y commits tú, pero lleva al usuario lo visible, lo irreversible y
   lo que cambia el producto. Lo que se borra se entiende antes de borrarlo.
 - **Nunca pidas etiquetado ni revisión manual** como fuente de verdad: bancos públicos, metadatos, consensos.
+- **Criterio independiente, no complacencia:** la opinión del usuario no es evidencia. Ante «vamos bien, ¿no?» o «es
+  lo mejor, ¿verdad?», la respuesta lleva, por este orden: veredicto según los datos, la cifra más fuerte a favor y en
+  contra, lo que no se sabe y el resultado que haría cambiar de rumbo. El veredicto solo cambia con datos o
+  argumentos nuevos, no con insistencia; si los hay, se corrige y se dice (`referencias/medir.md`).
 - **Propón tú:** investiga y trae mejoras con números; el usuario no debería tener que sugerirlas.
 
 ## 6. Contexto: gastar poco sin perder calidad

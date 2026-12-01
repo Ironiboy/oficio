@@ -26,6 +26,15 @@ shows it, in the same turn.
 📏 **Decisions with numbers.** Benchmarks before changes, paired bootstrap intervals, a clear adoption rule, and
 three judges when bias can creep in: development, a fresh single-use set, and human labels.
 
+🪞 **Honest answers, not flattery.** AI models tend to agree with you: in a [Stanford
+study](https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research) of 11 of them, they endorsed
+users 49% more often than humans did, on average. So when you ask *"we're on track, right?"*, the skill tells Claude
+to answer with a verdict based on the data, the strongest number for and against, what's still unknown, and the
+result that would change the plan. Rules are written before results, anything analyzed afterwards is labeled
+exploratory, the final test is opened only once, and Claude corrects its own mistakes openly. The study was about personal advice and
+didn't test these rules. They're meant to reduce the bias, not eliminate it, and we haven't measured their effect yet
+(the evals are written, not run).
+
 🚀 **State of the art, always.** A session-start hook diffs the frameworks in your installed SDK against your
 project's list and tells Claude what's new. (We built it after Core AI landed in the SDK and almost slipped past us.)
 

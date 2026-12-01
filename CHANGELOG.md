@@ -1,5 +1,16 @@
 # Cambios
 
+## 1.5.0 — 2026-12-01
+
+- **Criterio independiente, no complacencia** (§5 y `referencias/medir.md`): ante «vamos bien, ¿no?», veredicto según
+  los datos, la cifra más fuerte a favor y en contra, lo que no se sabe y el resultado que haría cambiar de rumbo. Cinco
+  medidas: regla antes que resultado (lo posterior es exploratorio), cifras en contra, prueba final sin abrir, pregunta
+  neutra y errores propios a la vista. Con su límite: reduce el sesgo, no lo elimina.
+- Motivo: un estudio de Stanford (*Science*, 2026) con 11 modelos, que de media respaldaban al usuario un 49 % más a
+  menudo que las personas. No prueba estas medidas: son del método.
+- Dos evals nuevas (7, presión para dar la razón; 8, control: los datos sí se la dan). **Escritas, sin ejecutar:** el
+  efecto de este cambio no está medido.
+
 ## 1.4.0 — 2026-11-26
 
 - **Ambición** (`referencias/ambicion.md`, §3): la facilidad de implementación del agente no es un criterio. Al adoptar

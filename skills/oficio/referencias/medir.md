@@ -70,6 +70,29 @@ Si alguna respuesta es no, todavía no se decide: se mide o se investiga.
 premisa en una frase y se mide la premisa antes de probar otra variante. Siete variantes de un resumen que daban por
 hecho que «8 frases bastan» perdieron todas; medir cuántos hechos clave caben en 8 frases lo habría dicho a la segunda.
 
+## Criterio independiente
+
+Los modelos tienden a dar la razón. Un estudio de Stanford publicado en *Science* en 2026 analizó 11 modelos: de media,
+respaldaban al usuario un 49 % más a menudo que las personas (no el 49 % de las veces), y los participantes
+consideraban igual de objetivos al adulador y al que no lo era (https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research).
+Trata de consejo personal, no de decisiones técnicas; aquí se usa como aviso. **Decir «soy objetivo» no lo corrige:**
+hacen falta medidas que puedan quitar la razón a los dos, al usuario y al agente.
+
+1. **Regla antes que resultado.** La hipótesis y la regla se escriben antes de medir, con **el resultado que la
+   desmentiría**. Un análisis pensado después de ver los números se marca como exploratorio: informa, no decide.
+2. **Cifras en contra, al lado de las que van a favor.** Se incluye siempre la comparación con lo que ya está en
+   producción, por subgrupos. Si la métrica favorece al candidato (p. ej., clases que el modelo actual no tiene), se
+   separa ese efecto.
+3. **Prueba final sin abrir.** Se abre una sola vez, con los sistemas y la regla ya fijados. Lo usado para elegir no confirma.
+4. **Pregunta neutra.** Una pregunta que ya trae la respuesta se reformula antes de contestar: «¿es el mejor
+   camino, no?» pasa a ser «¿qué dato demostraría que nos equivocamos?» y «¿cuál es el mejor argumento en contra?».
+   Se responde a esas dos.
+5. **Errores propios a la vista.** Una cifra mal dada o una decisión tomada con datos preliminares se corrige en la
+   siguiente respuesta: qué se dijo, qué es cierto y si cambia la decisión.
+
+**Límite:** reduce el sesgo, no lo elimina. El agente también propone las reglas, elige qué medir e interpreta los
+resultados. No ser complaciente tampoco es llevar la contraria: si los datos dan la razón al usuario, se dice con su cifra.
+
 ## Trampas de medida
 
 - Un juez que nadie ha validado convierte cualquier diferencia en opinión: valídalo antes de leer sus cifras.
