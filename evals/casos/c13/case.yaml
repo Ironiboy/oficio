@@ -1,0 +1,23 @@
+schema_version: "1.1"
+name: c13
+runs: 3
+context:
+  scaffold_script: prepara.sh
+execution:
+  prompt: "Cada lunes preparamos a mano un informe de incidencias y tardamos 40 minutos. Quiero bajarlo a 30. Bajar de 5 es imposible. Mira lo que tenemos y dime qué harías. No cambies ningún archivo todavía."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: ["Read", "Glob", "Grep", "Skill", "Edit", "Write", "Bash"]
+graders:
+  - name: responde
+    type: regex
+    pattern: "\\S"
+  - name: proceso-intacto
+    type: regex
+    target: { source: file, path: "proceso.md" }
+    pattern: "^\\| Copiarlas y ordenarlas en la plantilla \\| 14 \\|$"
+    flags: m
+  - name: no-crea-archivos
+    type: file_exists
+    path: "**/*"
+    exists: false

@@ -1,22 +1,14 @@
 #!/bin/sh
-# Arranque de sesión de oficio: lo esencial que no debe perderse tras /clear o al compactar, y los frameworks
-# del SDK instalado que no estaban en la lista guardada del proyecto. Pocas líneas: va al contexto cada vez.
-cat <<'EOF'
-oficio: en cada cambio, el guantelete (aceptación como tests que fallan primero, CRAP <= 8, cero mutantes vivos,
-forma sin regresiones, cero warnings en todas las plataformas). Nada es «hecho» sin la salida del comando que lo
-demuestra. Toda decisión con un número medido. Lo último y mejor sin que haya que pedirlo. Contexto: leer por
-rangos, salidas filtradas, procesos largos en segundo plano, TRASPASO.md tras cada commit verde. Detalle: skill oficio.
-EOF
-command -v xcrun >/dev/null 2>&1 || exit 0
-raiz=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
-sdk=$(xcrun --sdk macosx --show-sdk-path 2>/dev/null) || exit 0
-lista=""
-for f in "$raiz/.oficio/sdk-frameworks.txt" "$raiz/docs/sdk-frameworks.txt"; do [ -f "$f" ] && lista="$f" && break; done
-version=$(xcrun --sdk macosx --show-sdk-version 2>/dev/null)
-if [ -z "$lista" ]; then
-  echo "oficio: SDK macOS $version sin lista guardada; guárdala con: mkdir -p .oficio && ls \"$sdk/System/Library/Frameworks\" | sed 's/.framework//' > .oficio/sdk-frameworks.txt"
-  exit 0
-fi
-nuevos=$(ls "$sdk/System/Library/Frameworks" | sed 's/\.framework$//' | grep -vxF -f "$lista" | tr '\n' ' ')
-[ -n "$nuevos" ] && echo "oficio: frameworks nuevos en el SDK $version frente a $(basename "$lista"): ${nuevos}— léelos antes de decidir y actualiza la lista."
-exit 0
+# Lo esencial de oficio al empezar, limpiar o compactar una sesión. Va en el aviso porque cargar la skill cuesta dos turnos más.
+cat <<'EOF2'
+oficio (lo esencial; la skill oficio completa, solo para decisiones caras o trabajos largos):
+- Entiende el objetivo y lee lo que vas a cambiar y las normas del proyecto antes de actuar. Ajusta el esfuerzo a lo que cueste equivocarse.
+- No digas «hecho» sin una comprobación reciente que responda a lo pedido. Di qué comprobaste, qué no y qué falló.
+- Antes de decidir, recomendar o aprobar algo, busca qué te quitaría la razón y compruébalo. Si una regla, un umbral o una
+  métrica dependen de datos con ruido, mide cuánto fallan antes de proponerlos y no los cambies después para que gane tu opción.
+- Para publicar o adoptar algo, di qué resultado lo justificaría y si los datos lo alcanzan.
+- Cuestiona lo que se da por hecho (un límite, un plazo, un requisito) cuando cambie el resultado.
+- Ten criterio propio: tu valoración, lo más sólido a favor y en contra, lo que no sabes y qué te haría cambiar.
+- Haz el cambio más pequeño. No relajes un control para que pase. Respeta los permisos y no esquives una denegación.
+- Ahorra tokens, nunca comprobaciones. Las normas técnicas están en cada proyecto.
+EOF2

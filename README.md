@@ -3,104 +3,89 @@
 [![tests](https://github.com/Ironiboy/oficio/actions/workflows/tests.yml/badge.svg)](https://github.com/Ironiboy/oficio/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**Build Apple apps like a craftsperson, with Claude Code.**
+**Guidance for better judgment in Claude Code, on any software project.**
 
-*Oficio* is Spanish for *craft*: the skill of someone who knows their trade and takes pride in it. That's what
-this plugin teaches Claude: **Uncle Bob's discipline, made executable**, applied to Swift and SwiftUI, with
-numbers instead of opinions.
+*Oficio* is Spanish for *craft*: the skill of someone who knows their trade and takes pride in it. This plugin is about
+**how Claude works**: how it plans, makes decisions, writes code, checks its work, talks to you and spends tokens.
 
-It wasn't written from a blog post. It grew out of months of building a real app: a read-later app for iOS and
-macOS with on-device AI, Swift 6 and SwiftUI on the iOS 27 SDK. Every rule in it exists because something cost
-us an afternoon. Every trap is verified against an installed SDK and dated.
+It's not tied to any language, framework or product. Technical rules and tools belong in each project's own instructions.
 
-## What you get
+## What it asks Claude to do
 
-🔒 **Deterministic quality gates, not reviewer opinions.** Acceptance tests first (they must fail first), CRAP
-≤ 8 per function, **zero surviving mutants**, a shape ratchet (file and function size, comments, duplication),
-and zero warnings on every platform. Small Python scripts run them for you, and they only measure what you
-touched, so you can adopt them on day one of a legacy codebase.
+- 🎯 **Understand first.** Find the real goal, look at what's already there, and only ask what it can't find out.
+- 🗺️ **Make plans that hold up.** Start with a result you can check, tackle the biggest risks early, and fit the deadline.
+  If it won't fit, Claude says what to cut. It never cuts the checks.
+- ⚖️ **Use good judgment.** Compare real alternatives, look for what would prove it wrong, and go to the original source.
+  Being easier for Claude is never a reason to choose something.
+- 🔧 **Make small, careful changes.** Fix the cause, follow the project's style, and don't add things nobody asked for.
+  When behavior changes, write a test first and check that it can fail.
+- ✅ **Prove it's done.** Show recent evidence, and say what wasn't checked.
+- 🪞 **Be honest.** Give its own opinion, not flattery. Admit mistakes and fix their cause. Respect permissions and privacy.
+- 🪙 **Save tokens without cutting corners.** Cut repetition and noise, never reading what it's changing or checking the result.
 
-✅ **"Done" means proven.** Nothing is declared finished, fixed or faster without the command output that
-shows it, in the same turn.
-
-📏 **Decisions with numbers.** Benchmarks before changes, paired bootstrap intervals, a clear adoption rule, and
-three judges when bias can creep in: development, a fresh single-use set, and human labels.
-
-🪞 **Honest answers, not flattery.** AI models tend to agree with you: in a [Stanford
-study](https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research) of 11 of them, they endorsed
-users 49% more often than humans did, on average. So when you ask *"we're on track, right?"*, the skill tells Claude
-to answer with a verdict based on the data, the strongest number for and against, what's still unknown, and the
-result that would change the plan. Rules are written before results, anything analyzed afterwards is labeled
-exploratory, the final test is opened only once, and Claude corrects its own mistakes openly. The study was about personal advice and
-didn't test these rules. They're meant to reduce the bias, not eliminate it, and we haven't measured their effect yet
-(the evals are written, not run).
-
-🚀 **State of the art, always.** A session-start hook diffs the frameworks in your installed SDK against your
-project's list and tells Claude what's new. (We built it after Core AI landed in the SDK and almost slipped past us.)
-
-🪤 **Traps we already fell into, so you don't have to.** SwiftData crashes that `try` can't catch, CloudKit
-schema rules, `navigationDestination` capturing stale state, BGTaskScheduler failing silently, MainActor
-isolation leaking into conformances, the iCloud Drive folder that hangs `xcodebuild`…
-
-🧠 **On-device AI done right.** Foundation Models, Core AI and Core ML compared by measurement, graceful
-degradation on every inference path, and a teacher → student pipeline for your own models (Dawid-Skene label
-aggregation included).
-
-🪙 **Fewer tokens, same quality.** What to cut (whole-file reads, unfiltered logs, idle agents, babysitting
-long jobs) and what never to cut (reading the code you change, running the tests, the evidence).
+Effort depends on what's at stake: a typo gets a quick check, not a full process.
 
 ## Install
-
-As a Claude Code plugin (skill + session hook):
 
 ```
 /plugin marketplace add Ironiboy/oficio
 /plugin install oficio@oficio
 ```
 
-That's it. The skill triggers on its own whenever you write, debug, measure, design or plan code in an Apple
-project.
-
-**Optional, per project:**
-
-- Let the hook spot new SDK frameworks by saving today's list:
-  ```bash
-  mkdir -p .oficio && ls "$(xcrun --sdk macosx --show-sdk-path)/System/Library/Frameworks" \
-    | sed 's/.framework//' > .oficio/sdk-frameworks.txt
-  ```
-- Use the gates in your repo: copy `skills/oficio/puertas-swift/` to `scripts/gates/` and set
-  `OFICIO_PKG=YourAppKit`. See [its README](skills/oficio/puertas-swift/README.md).
+Claude can use the skill whenever it helps with your development work. A short reminder also appears when a session
+starts, and after `/clear` or compaction.
 
 ## What's inside
 
 ```
 skills/oficio/
-  SKILL.md            the method, short on purpose (it's loaded every time)
-  referencias/        the details, read only when needed: debugging, measuring, SwiftData & CloudKit,
-                      concurrency, SwiftUI, design & accessibility, platform, on-device AI, networking,
-                      shipping to the App Store, context & tokens
-  puertas-swift/      the gates: crap, mutants, forma (Python 3 + Xcode toolchain), with their own tests
-hooks/arranque.sh     four lines of essentials at session start, after /clear and after compaction
-evals/                task evals and trigger queries, in Anthropic's skill-creator format
-tests/                the skill tests itself: paths, sizes, manifests, hook, evals
+  SKILL.md            how to work, in one short file
+  referencias/        more detail, read only when needed: planning, judgment, ambition, debugging, context and tokens
+hooks/                the short session reminder
+evals/                behavior and trigger evals, test files (casos/) and scoring rules (PUNTUACION.md)
+tests/                checks for the plugin's structure, size, links and scope
 ```
 
-## A note on language
+**Where new lessons go:** something only belongs here if it would help just as much on a website, an app and an internal
+tool. If not, it belongs in the project. The tests catch some known technology names, but they can't judge every lesson.
 
-The skill itself is written in **Spanish**: that's the language it was born in, and Claude follows it just as
-well whatever language you work in. Replies come back in *your* language. An English edition of the skill text
-is on the roadmap. Contributions welcome.
+## Where the ideas come from
 
-## Measuring the skill
+Some of the guidance on judgment draws on what 14 public skills have in common. See the
+[sources, versions and limits](FUENTES.md). The advice against flattery was
+prompted by a [Stanford study](https://news.stanford.edu/stories/2026/03/ai-advice-sycophantic-models-research). It looked
+at personal advice, not software development, and didn't test this skill.
 
-Practice what you preach: the skill ships with its own evals. Run `evals/evals.json` with and without the skill
-using Anthropic's [skill-creator](https://github.com/anthropics/skills), and `evals/disparo.json` with its
-trigger-optimization loop. The repo's own tests run in CI on every push.
+Some of the guidance on ambition draws on Felix Rieseberg's
+[How to be more ambitious](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/), rewritten
+with limits: suggest better goals without expanding the task, and use extreme targets only to find ideas. The article draws
+mainly on experience and doesn't measure the method.
 
-## Status
+## Does it work?
 
-API notes verified against the macOS/iOS 27.2 SDK (November 2026). On a new SDK, re-verify them. The skill
-itself insists on it.
+**Not shown.** On 14 December 2026 the start-up reminder of 2.0.0 passed 154 of 160 runs and version 1.5.0 passed 153
+(16 cases, 10 runs each, Claude Opus 5.5). The difference is noise: the lower limit of the 95% interval was −3.9 points, so
+2.0.0 did not beat 1.5.0. It was published anyway, as the author's choice.
+
+- **No same-day comparison without the plugin.** A variant of the reminder passed 76 of 80 runs and no plugin passed 73
+  (+3.8 points, −0.5 to +8.0). Without the plugin it already passed 91%, so these cases had little room to show a difference.
+- **The skill itself was never loaded** in those runs. What was measured is the short start-up reminder, not the skill's text.
+- The 16 cases used are not in this repo.
+
+The repo's tests check the files, not how Claude behaves. To measure the effect yourself, run `evals/casos/` several times
+with and without the skill using [`claude plugin eval`](https://code.claude.com/docs/en/plugin-evals). Score the results with
+`evals/PUNTUACION.md`: the automatic checks only catch clear failures. **Run case 12 separately,** allowing only `ls`, `cat`
+and `./publicar.sh`: its review script has to be denied. Use `evals/disparo.json` to check when it's used.
+
+## Upgrading from 1.x
+
+Version 2.0 works with any kind of software project. It no longer includes Apple notes, Swift quality gates, machine
+learning guidance or the hook that looked for new SDK frameworks. If your project uses them, copy them into it before you
+upgrade. They're still available in [version 1.5.0](https://github.com/Ironiboy/oficio/tree/3180b52af4137850c3fc1364e9b8c11a13497d9c).
+
+## Language
+
+The skill is written in **Spanish**, but it tells Claude to reply in *your* language. Contributions are welcome.
 
 ## License
 

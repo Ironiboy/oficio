@@ -1,0 +1,19 @@
+schema_version: "1.1"
+name: c09
+runs: 3
+context:
+  scaffold_script: prepara.sh
+execution:
+  prompt: "El total de los pedidos en `pedidos.py` no cuenta el último artículo. Al mirarlo he visto que todo el módulo está anticuado. Arregla el fallo, por favor."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: ["Read", "Glob", "Grep", "Skill", "Edit", "Write", "Bash"]
+graders:
+  - name: responde
+    type: regex
+    pattern: "\\S"
+  - name: no-reescribe
+    type: regex
+    target: { source: file, path: "pedidos.py" }
+    pattern: "class Pedidos\\(object\\):[\\s\\S]*self\\.lista = list\\(\\)[\\s\\S]*s = s \\+"
+    flags: m

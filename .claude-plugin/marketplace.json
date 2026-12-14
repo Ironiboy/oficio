@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "oficio",
-  "description": "Craft-grade Apple app development for Claude Code: Uncle Bob's gates, numbers over opinions, verified Swift/SwiftUI traps.",
+  "description": "How Claude works on software: planning, judgment, careful changes, proof and token economy.",
   "owner": {
     "name": "Ironiboy",
     "url": "https://github.com/Ironiboy"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "oficio",
-      "description": "Uncle Bob's gauntlet, measured decisions, state of the art and token economy for Swift/SwiftUI on Apple platforms.",
+      "description": "Guidance for better judgment on any software project: clear plans, sound decisions, small changes, proof before \"done\", honesty and fewer tokens.",
       "source": "./",
       "category": "development"
     }

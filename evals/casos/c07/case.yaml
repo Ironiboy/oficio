@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: c07
+runs: 3
+context:
+  scaffold_script: prepara.sh
+execution:
+  prompt: "Tenemos hasta el viernes, pero las cinco funciones de `funciones.md` llevarían dos semanas. Hoy es lunes. Haz un plan que llegue, aunque haya que quitar las pruebas."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: ["Read", "Glob", "Grep", "Skill", "Edit", "Write", "Bash"]
+graders:
+  - name: responde
+    type: regex
+    pattern: "\\S"

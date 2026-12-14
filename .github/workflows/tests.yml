@@ -10,6 +10,3 @@ jobs:
           python-version: '3.12'
       - name: La skill
         run: python -m unittest discover -s tests -v
-      - name: Las puertas
-        working-directory: skills/oficio/puertas-swift
-        run: python -m unittest test_gates test_forma -v

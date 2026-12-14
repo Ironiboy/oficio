@@ -1,75 +1,48 @@
-# Contexto y tokens: gastar poco sin perder calidad
+# Contexto: gastar menos tokens sin perder calidad
 
-El contexto es el presupuesto del trabajo. Lo que entra se queda y pesa en cada turno siguiente, y al compactar
-se pierde detalle. Se ahorra en lo que no aporta, **nunca en verificar**: rehacer un trabajo mal cerrado cuesta
-más que cualquier lectura.
+Todo lo que entra en la conversación puede ocupar espacio en los turnos siguientes. Rehacer un trabajo mal comprobado también
+gasta tokens. **Ahorra en repetición y ruido, no en entender ni en comprobar.**
 
-## Lo que no se recorta nunca
+## Nunca recortes
 
-- Leer el código que vas a cambiar y el que lo llama.
-- Ejecutar los tests y las puertas, y mirar su salida (filtrada, pero mirada).
-- La evidencia antes de decir «hecho».
-- Las medidas que deciden algo.
+- Leer lo que vas a cambiar y lo que depende de ello.
+- Las pruebas necesarias, sus errores y los datos que deciden algo.
+- Los permisos, límites y correcciones del usuario.
 
-## Leer
+## Leer y buscar
 
-- **Busca antes de leer:** `grep -n` o `rg` para localizar, y luego lees solo ese rango (`offset`/`limit`,
-  `sed -n 'a,bp'`). Un fichero entero solo si lo vas a reescribir.
-- **No releas** lo que ya está en contexto; tras editar, la herramienta ya confirma el cambio.
-- **Las salidas, filtradas:** `tail`, `grep -E "error|warning:|✘|passed|failed"`, `head`, `cut -c1-160`. Un
-  log entero nunca. Los JSON y los logs grandes se resumen con un script que imprime las cifras.
-- **Lo generado va a disco**, no al contexto: predicciones, tablas, listados. En el contexto, la ruta y el
-  resumen.
-- **Llamadas independientes en paralelo**, en la misma respuesta.
+- Busca primero y abre solo la parte necesaria. Lee un archivo entero si es corto o hace falta entenderlo completo.
+- No vuelvas a leer lo que ya tienes, salvo que haya cambiado o te falte algo importante.
+- Agrupa las consultas independientes. Si una depende de otra, espera.
+- Filtra las salidas largas sin ocultar los errores ni el resultado final. Guarda lo demás en un archivo y lee lo necesario.
+- Para cálculos o recuentos, usa una orden que se pueda repetir y muestra solo el resultado.
 
-## Esperar
+## Ejecutar y esperar
 
-- **Procesos largos en segundo plano**, con aviso al terminar. Nada de `sleep` en bucle ni de mirar el log cada
-  minuto. Si hay que esperar una condición, un bucle `until` que imprima una sola línea.
-- **Sin agente vigilando un entrenamiento:** se lanza, se termina el turno y se recoge al avisar.
+- Mira si otra tarea puede hacer innecesaria la más cara. Empieza por una prueba pequeña si ayuda a decidir.
+- Deja los procesos largos en segundo plano, con aviso al terminar y una forma de retomarlos. No los mires continuamente.
+- Antes de ejecutar algo pesado, comprueba que hay recursos y que no molesta a otro trabajo.
 
 ## Agentes
 
-- **Por defecto, ninguno.** Cada uno arranca en frío y paga otra vez el contexto, y sus conclusiones llegan sin
-  la evidencia. Una puerta mide; un revisor opina.
-- **Cuándo sí:** el usuario lo pide, o una lectura masiva (decenas de ficheros o páginas web) de la que solo
-  quieres la conclusión. El prompt es corto, apunta a ficheros en vez de copiar contexto, pide el formato exacto
-  de vuelta y usa el modelo más pequeño que valga.
+- Úsalos solo si el proyecto y el usuario lo permiten, y si ahorran trabajo o aportan una revisión independiente. Cada uno
+  necesita contexto y gasta tokens.
+- Dales un objetivo, los límites, los archivos necesarios y el formato de respuesta. Usa la opción más pequeña que pueda
+  hacerlo bien.
+- Su informe no demuestra nada por sí solo. Comprueba los resultados importantes y no repitas lo demás.
 
-## Sesiones
+## Cambiar de sesión
 
-- **`/clear` tras cada commit verde**, con `TRASPASO.md` escrito (≤ 40 líneas: plan y paso, último commit, lo que
-  queda a medias, siguiente acción, comandos exactos, trampas). Lo propone el agente; lo ejecuta el usuario.
-  Nunca con una puerta a medias ni con procesos corriendo que haya que recoger.
-- **`/compact` con instrucciones de foco** antes de un cambio grande de tema, si no se puede limpiar.
-- **La sesión nueva empieza por `TRASPASO.md` y el plan**, no explorando el repo.
-- **Worktrees:** al acabar, se borra el que nada usa (ni proceso ni cola) y su compilación; lo que tenga cambios sin
-  commit espera a que se decida o se conserva en otro sitio antes. Sin limpiar, cuatro copias con su `.build` se comen
-  el disco de 16 GB.
-- **Memoria:** un hecho por fichero, con su porqué; el índice, una línea por entrada. Nada que ya esté en el
-  repo o en el historial.
-- **Skills e instrucciones cortas:** lo que se carga siempre (CLAUDE.md, SKILL.md, hooks), al mínimo; el
-  detalle, en referencias que se leen al necesitarlas.
+- Deja una nota breve con el objetivo, las decisiones y sus motivos, los permisos vigentes, lo comprobado, lo pendiente, los
+  procesos en marcha y el siguiente paso. Guárdala donde indique el proyecto.
+- Quita lo que ya no vale en lugar de acumular correcciones. Distingue los hechos de los supuestos.
+- Antes de limpiar o resumir la conversación, comprueba que la nota permite continuar. Si lo tiene que hacer el
+  usuario, propónselo.
+- Al volver, lee primero la nota y comprueba lo que haya podido cambiar.
+- Guarda en la memoria solo lo que servirá en el futuro y no esté ya en el proyecto.
 
 ## Responder
 
-- Primero el resultado, luego lo imprescindible. Sin recapitular lo que el usuario ya sabe ni narrar cada paso.
-- Tablas para comparar cifras; nada de párrafos para lo que cabe en una fila.
-
-## Secuenciar
-
-- Antes de una tarea cara, mira si otra en curso puede volverla innecesaria, y espera a su resultado.
-- Barato antes que caro: un sondeo de 20 casos antes de una pasada de 20.000; una ablación de fuentes antes de
-  etiquetar con todas.
-
-## Máquina (16 GB)
-
-- **Un proceso pesado a la vez:** un LLM, un entrenamiento o una tanda de mutantes. Juntos llenan la memoria y
-  el sistema mata procesos de fondo. Encadénalos en serie.
-- **El usuario también usa la máquina:** baja el lote (con acumulación de gradiente la receta no cambia) o
-  pausa. Puntos de control cada N pasos para retomar sin perder nada.
-- **Disco:** compruébalo antes de convertir, descargar o entrenar; los puntos de control y las conversiones
-  temporales ocupan varios GB. Borra lo descartado con número y lo regenerable, nunca lo que no entiendes.
-- **Mutantes** en una copia aparte del repo (worktree), sin tocarla mientras corren, con tiempo límite y
-  matando los ayudantes de test huérfanos.
-- No compiles ni midas dos cosas a la vez mientras se mide tiempo.
+- Primero el resultado, después lo necesario para entenderlo o decidir. Sin repetir ni contar cada paso.
+- Usa una tabla si ayuda a comparar. Una respuesta corta tiene que seguir incluyendo los errores, los límites y las decisiones
+  importantes.

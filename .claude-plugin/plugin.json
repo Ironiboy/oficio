@@ -1,7 +1,7 @@
 {
   "name": "oficio",
-  "version": "1.5.0",
-  "description": "Build Apple apps with craft: Uncle Bob's discipline as deterministic gates (acceptance tests first, CRAP ≤ 8, zero surviving mutants), decisions backed by numbers, always state of the art, and fewer tokens without losing quality.",
+  "version": "2.0.0",
+  "description": "Guidance for better judgment on any software project: understand first, make plans you can check, make sound decisions, keep changes small, prove work is done, be honest, and save tokens without cutting corners.",
   "author": {
     "name": "Ironiboy",
     "url": "https://github.com/Ironiboy"

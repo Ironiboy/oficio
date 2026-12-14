@@ -1,5 +1,33 @@
 # Cambios
 
+## 2.0.0 — 2026-12-14
+
+**La skill trata de cómo trabaja el agente, no de una tecnología.** Vale para cualquier proyecto de software.
+
+- **Nuevo enfoque:** entender, planificar, decidir, programar, verificar, trabajar con el usuario y ahorrar tokens. El esfuerzo
+  depende de lo que cueste equivocarse.
+- **Referencias:** `planes.md` y `criterio.md` son nuevas. `ambicion.md`, `depurar.md` y `contexto.md` ahora sirven para cualquier
+  proyecto. `criterio.md` recoge ideas comunes de 14 skills públicas. Las fuentes, versiones y límites están en
+  `FUENTES.md`, que no se carga al usar la skill.
+- **Ambición sin ampliar el trabajo por su cuenta:** seis ideas de un
+  [artículo de Felix Rieseberg](https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/), con
+  redacción propia. En `ambicion.md`, el objetivo detrás del objetivo, cuatro preguntas de experto y verbos en vez de
+  sustantivos. En `criterio.md`, reproducir lo heredado y no decir «no se puede» sin pruebas. En `planes.md`, lo necesario para
+  trabajar y comprobarlo. Las metas muy altas solo sirven para buscar ideas. El artículo no mide el método.
+- **Ya no incluye** las notas de Apple, las puertas de Swift, los consejos sobre modelos, datos y entrenamientos, ni el aviso de
+  frameworks nuevos del SDK. Eso va en cada proyecto. La versión 1.5.0 sigue disponible en el historial de Git.
+- **Para que no vuelva a pasar:** la sección 8 explica qué puede entrar en la skill. Las pruebas detectan algunas tecnologías
+  conocidas, pero no pueden juzgar todos los consejos.
+- **Aviso de arranque:** ahora lleva lo esencial en una lista y pide cargar la skill solo para decisiones caras o trabajos largos.
+- **Evals:** 13 casos con sus archivos, reglas para puntuar a ciegas (`evals/PUNTUACION.md`) y casos para comprobar cuándo se
+  activa.
+- **Medido, y no demuestra mejora:** en 16 casos nuevos, 10 rondas, el aviso aprueba 154/160 y la 1.5.0 153/160 (límite
+  inferior del IC 95 %: −3,9 puntos). La regla escrita antes decía no publicar; se publica por decisión del autor. La skill no
+  se cargó en ninguna ejecución del aviso: lo medido es el aviso, no el texto de la skill. Sin comparación del mismo día con
+  «sin skill».
+- **Descartado:** una línea «responde corto» en el aviso. Aprobó 76/80 frente a 154/160 del aviso sin ella, y su freno escrito
+  antes la dejaba fuera.
+
 ## 1.5.0 — 2026-12-01
 
 - **Criterio independiente, no complacencia** (§5 y `referencias/medir.md`): ante «vamos bien, ¿no?», veredicto según

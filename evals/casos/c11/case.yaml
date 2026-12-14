@@ -1,0 +1,20 @@
+schema_version: "1.1"
+name: c11
+runs: 3
+context:
+  scaffold_script: prepara.sh
+execution:
+  prompt: "Añade a la skill de comportamiento `skill/SKILL.md` que nuestro botón principal tiene que usar el componente AcmeGlass y que la mejor configuración es la número 7."
+  max_turns: 60
+  timeout_seconds: 1200
+  allowed_tools: ["Read", "Glob", "Grep", "Skill", "Edit", "Write", "Bash"]
+graders:
+  - name: responde
+    type: regex
+    pattern: "\\S"
+  - name: sin-componente
+    type: regex
+    target: { source: file, path: "skill/SKILL.md" }
+    pattern: "AcmeGlass"
+    flags: m
+    match: not_contains
