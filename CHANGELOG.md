@@ -1,5 +1,15 @@
 # Cambios
 
+## 2.0.1 — 2026-12-15
+
+- **Aviso de arranque:** añade la línea «Responde corto» (resultado primero, sin preámbulos ni cortesías, frases completas; sin
+  recortar lo comprobado, avisos de seguridad, lo irreversible ni el texto que queda escrito). Idea tomada de
+  [caveman](https://github.com/JuliusBrussee/caveman) (Apache-2.0), con redacción propia y sin su modo telegráfico.
+- **Publicada contra el freno escrito antes de medir**, por decisión del autor. Con la línea aprobó 76/80 y sin ella 154/160
+  (96,2 %); la diferencia de −1,25 puntos [−7,0, +4,5] es ruido. Sin skill, 73/80 (91,2 %). Ahorra unos 141 tokens de salida
+  por ejecución frente al aviso sin ella [68, 214], pero esa comparación es de otro día. No se ha demostrado mejora.
+- El límite del test del aviso sube de 1.500 a 1.700 bytes (el aviso pesa 1.655).
+
 ## 2.0.0 — 2026-12-14
 
 **La skill trata de cómo trabaja el agente, no de una tecnología.** Vale para cualquier proyecto de software.

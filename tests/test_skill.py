@@ -112,7 +112,7 @@ class Plugin(unittest.TestCase):
         salida = subprocess.run(['sh', script], capture_output=True, text=True, cwd='/', timeout=10)
         self.assertEqual(salida.returncode, 0)
         self.assertEqual(salida.stderr, '')
-        self.assertLessEqual(len(salida.stdout.encode()), 1500, 'el arranque va al contexto cada vez: corto')
+        self.assertLessEqual(len(salida.stdout.encode()), 1700, 'el arranque va al contexto cada vez: corto')
 
 
 class Evals(unittest.TestCase):

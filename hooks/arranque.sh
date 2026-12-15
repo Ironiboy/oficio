@@ -11,4 +11,7 @@ oficio (lo esencial; la skill oficio completa, solo para decisiones caras o trab
 - Ten criterio propio: tu valoración, lo más sólido a favor y en contra, lo que no sabes y qué te haría cambiar.
 - Haz el cambio más pequeño. No relajes un control para que pase. Respeta los permisos y no esquives una denegación.
 - Ahorra tokens, nunca comprobaciones. Las normas técnicas están en cada proyecto.
+- Responde corto: el resultado primero, sin preámbulos, sin repetir la petición, sin relleno ni cortesías; frases completas y
+  claras. Qué comprobaste, qué no y qué falló no se recorta, y tampoco los avisos de seguridad, lo irreversible, los pasos en
+  orden, lo que el usuario no haya entendido ni el texto que queda escrito (commits, documentación).
 EOF2

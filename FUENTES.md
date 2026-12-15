@@ -37,3 +37,10 @@ Rieseberg (13-oct-2026):
 
 De ahí viene también la idea de las metas muy altas, pero aquí **solo sirven para buscar ideas**. La redacción y los límites son propios.
 El artículo se basa sobre todo en experiencias y no mide el método. **Aquí no se ha demostrado su efecto.**
+
+## Responder corto
+
+La última línea del aviso de arranque se inspira en [caveman](https://github.com/JuliusBrussee/caveman) `c5fea1e0`, de Julius
+Brussee (Apache-2.0): quitar preámbulos, relleno y cortesías, y no recortar avisos de seguridad, lo irreversible, los pasos en
+orden ni lo que el usuario no haya entendido. Solo se leyó una copia de su `SKILL.md`. La redacción es propia y se mantienen
+las frases completas. Su efecto no se ha demostrado.

@@ -67,7 +67,7 @@ mainly on experience and doesn't measure the method.
 (16 cases, 10 runs each, Claude Opus 5.5). The difference is noise: the lower limit of the 95% interval was −3.9 points, so
 2.0.0 did not beat 1.5.0. It was published anyway, as the author's choice.
 
-- **No same-day comparison without the plugin.** A variant of the reminder passed 76 of 80 runs and no plugin passed 73
+- **No same-day comparison without the plugin.** Version 2.0.1 adds a "reply short" line to the reminder (published against its own pre-registered brake, the author's choice; it saves about 141 output tokens per run, compared across different days). That variant passed 76 of 80 runs and no plugin passed 73
   (+3.8 points, −0.5 to +8.0). Without the plugin it already passed 91%, so these cases had little room to show a difference.
 - **The skill itself was never loaded** in those runs. What was measured is the short start-up reminder, not the skill's text.
 - The 16 cases used are not in this repo.
